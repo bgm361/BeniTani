@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>justbegi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #FDF8F2;
+      --panel:   #FFFFFF;
+      --sinir:   #EDE8E0;
+      --pembe:   #F4A7B9;
+      --sari:    #F9D66B;
+      --mavi:    #A8C8E8;
+      --koyu:    #2D2420;
+      --yazi:    #7A6E68;
+      --pembe-bg: rgba(244,167,185,0.12);
+      --sari-bg:  rgba(249,214,107,0.15);
+      --mavi-bg:  rgba(168,200,232,0.18);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--koyu);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+   
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 26px 40px;
+      max-width: 860px; margin: 0 auto;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--koyu); letter-spacing: 0.5px;
+    }
+    .logo em {
+      font-style: italic; color: var(--pembe);
+    }
+    .header-sosyal { display: flex; gap: 10px; }
+    .header-sosyal a {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--panel); border: 1px solid var(--sinir);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; text-decoration: none;
+      color: var(--yazi); transition: all .2s;
+    }
+    .header-sosyal a:hover { border-color: var(--pembe); color: var(--koyu); transform: translateY(-2px); }
+
+
+    main { max-width: 860px; margin: 0 auto; padding: 0 40px 80px; }
+
+
+    .hero {
+      padding: 40px 0 70px;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 32px; align-items: center;
+      border-bottom: 1px solid var(--sinir);
+    }
+    .hero-sol {}
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--sari-bg); border: 1px solid rgba(249,214,107,0.4);
+      color: #9A7D10; padding: 5px 14px; border-radius: 20px;
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 800; line-height: 1.08;
+      letter-spacing: -1px; color: var(--koyu);
+      margin-bottom: 18px;
+    }
+    .hero h1 .isim { color: var(--pembe); font-style: italic; }
+
+    .hero-acik {
+      color: var(--yazi); font-size: 0.97rem;
+      max-width: 480px; margin-bottom: 30px;
+    }
+
+    .butonlar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 22px; border-radius: 30px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: all .2s;
+    }
+    .btn-pembe { background: var(--pembe); color: #fff; }
+    .btn-pembe:hover { background: #f093ab; transform: translateY(-2px); }
+    .btn-acik { background: transparent; color: var(--koyu); border: 1.5px solid var(--sinir); }
+    .btn-acik:hover { border-color: var(--pembe); color: var(--pembe); }
+
+    /* sağ kart */
+    .hero-kart {
+      background: var(--panel); border: 1px solid var(--sinir);
+      border-radius: 20px; padding: 26px 22px;
+      min-width: 200px; display: flex;
+      flex-direction: column; gap: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+    .hk-satir { display: flex; flex-direction: column; gap: 2px; }
+    .hk-satir .hk-label {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      color: #B8AFA8;
+    }
+    .hk-satir .hk-val { font-size: 0.88rem; font-weight: 600; color: var(--koyu); }
+    .hk-ayrac { height: 1px; background: var(--sinir); }
+
+
+    .b-baslik {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: #B8AFA8; margin-bottom: 20px;
+    }
+
+    .blok { padding: 52px 0; border-bottom: 1px solid var(--sinir); }
+
+
+    .hk-p { color: var(--yazi); margin-bottom: 12px; font-size: 0.95rem; }
+
+
+    .egitim-kart {
+      background: var(--panel); border: 1px solid var(--sinir);
+      border-radius: 14px; padding: 22px 24px;
+      display: flex; gap: 16px; align-items: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+    .egitim-ikon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: var(--mavi-bg); border: 1px solid rgba(168,200,232,0.4);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .egitim-kart h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 3px; }
+    .egitim-kart p { color: var(--mavi); font-size: 0.84rem; font-weight: 600; }
+
+
+    .yaris-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .yaris-kart {
+      background: var(--panel); border: 1px solid var(--sinir);
+      border-radius: 16px; padding: 22px;
+      transition: border-color .2s, transform .2s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+    .yaris-kart:hover { border-color: var(--pembe); transform: translateY(-3px); }
+    .yaris-ust { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .yaris-kart h3 { font-size: 1rem; font-weight: 700; }
+    .rozet {
+      font-size: 0.68rem; font-weight: 700;
+      background: var(--sari-bg); color: #8A6E00;
+      padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+    }
+    .yaris-kart p { color: var(--yazi); font-size: 0.86rem; line-height: 1.65; }
+
+   
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tech {
+      background: var(--panel); border: 1px solid var(--sinir);
+      border-radius: 30px; padding: 7px 18px;
+      font-size: 0.83rem; font-weight: 500; color: var(--koyu);
+      transition: all .2s; cursor: default;
+    }
+    .tech:hover { background: var(--pembe-bg); border-color: var(--pembe); }
+
+
+    .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .ilgi-liste { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .ilgi-liste li {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--yazi); font-size: 0.9rem;
+    }
+    .ilgi-liste li .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--sari); flex-shrink: 0;
+    }
+    .kisisel-liste { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .kisisel-liste li {
+      background: var(--panel); border: 1px solid var(--sinir);
+      border-radius: 30px; padding: 6px 16px;
+      font-size: 0.82rem; font-weight: 500; color: var(--koyu);
+    }
+
+    
+    .iletisim-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start; }
+
+    .sosyal-liste { display: flex; flex-direction: column; gap: 12px; }
+    .sosyal-link {
+      background: var(--panel); border: 1px solid var(--sinir);
+      border-radius: 12px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none; color: var(--koyu);
+      transition: all .2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .sosyal-link:hover { border-color: var(--pembe); transform: translateX(4px); }
+    .sosyal-ikon {
+      width: 36px; height: 36px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .s-gh  { background: var(--mavi-bg); }
+    .s-ig  { background: var(--pembe-bg); }
+    .s-mail{ background: var(--sari-bg); }
+    .s-li  { background: var(--mavi-bg); }
+    .sosyal-link .s-adi { font-size: 0.82rem; color: var(--yazi); }
+    .sosyal-link .s-deger { font-size: 0.9rem; font-weight: 600; }
+
+    .form-grup { display: flex; flex-direction: column; gap: 10px; }
+    .form-grup textarea { height: 100px; resize: vertical; }
+
+
+    footer {
+      border-top: 1px solid var(--sinir);
+      padding: 24px 40px; text-align: center;
+      font-size: 0.8rem; color: #C0B8B0;
+      max-width: 860px; margin: 0 auto;
+    }
+    footer span { color: var(--pembe); }
+
+    .gizli { opacity:0; transform:translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+    .gorunen { opacity:1; transform:translateY(0); }
+
+
+    @media(max-width:640px){
+      header, main { padding-left: 20px; padding-right: 20px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-kart { display: none; }
+      .yaris-grid, .iki, .iletisim-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">just<em>begi</em></div>
+  <div class="header-sosyal">
+    <a href="https://github.com/bgm361" target="_blank" title="GitHub">🐙</a>
+    <a href="https://instagram.com/begmkll" target="_blank" title="Instagram">📷</a>
+    <a href="mailto:begumm11d@gmail.com" title="E-posta">✉️</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-sol">
+      <div class="hero-badge">✦ Bilişim Teknolojileri · 2022-2026</div>
+      <h1>Merhaba,<br>ben <span class="isim">Begüm.</span></h1>
+      <p class="hero-acik">
+        Yazılım geliştirmeyi ve yeni teknolojiler öğrenmeyi seven bir lise öğrencisiyim.
+        Yapay zeka ve web dünyası benim için sadece bir hobi değil, bir tutku.
+      </p>
+      <div class="butonlar">
+        <a href="#yarisma" class="btn btn-pembe">Projelerimi Gör</a>
+        <a href="#iletisim" class="btn btn-acik">İletişime Geç</a>
+      </div>
+    </div>
+    <div class="hero-kart">
+      <div class="hk-satir">
+        <span class="hk-label">İsim</span>
+        <span class="hk-val">Begüm Killioğlu</span>
+      </div>
+      <div class="hk-ayrac"></div>
+      <div class="hk-satir">
+        <span class="hk-label">Okul</span>
+        <span class="hk-val">N.R.U. MTAL</span>
+      </div>
+      <div class="hk-ayrac"></div>
+      <div class="hk-satir">
+        <span class="hk-label">Alan</span>
+        <span class="hk-val">Bilişim Tek.</span>
+      </div>
+      <div class="hk-ayrac"></div>
+      <div class="hk-satir">
+        <span class="hk-label">Yarışma</span>
+        <span class="hk-val" style="color:var(--pembe)">2 katılım</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAKKIMDA -->
+  <section class="blok gizli">
+    <p class="b-baslik">— Hakkımda</p>
+    <p class="hk-p">Kendimi tanıtmak gerekirse bilgisayar dünyasına ortaokul 2. sınıfta Excel, Word ve Scratch gibi temel programları öğrenerek başladım. Daha sonra pandemi döneminde evde geçirdiğim zamanı bilgisayarların donanım yapısını ve sistem mantığını araştırarak değerlendirdim. O süreçte teknolojiye olan ilgim daha da arttı.</p>
+    <p class="hk-p">Liseye geçtiğimde ise kendimi geliştirmek için tercihlerimi Bilişim Teknolojileri alanından yana kullandım ve o günden bugüne yazılım geliştirme alanında kendimi geliştirmeye devam ediyorum. Lise hayatı bana sadece meslek kazandırmadı; aynı zamanda farklı bakış açıları görmeyi, problem çözmeyi, kaoslu ortamları yönetmeyi, stres altında hızlı düşünüp fikir üretmeyi de öğretti.</p>
+    <p class="hk-p">Bu süreç yalnızca yazılımla sınırlı kalmadı. Grafik tasarım alanında çalışmalar yaptım, özel günler için çeşitli tasarımlar hazırladım. Ayrıca Arduino projeleriyle ilgilendim; LED'ler yakıp sensörlerle çalışarak elektronik sistemlerin mantığını öğrenmeye başladım.</p>
+    <p class="hk-p">Kendimi geliştirmek için çeşitli yarışmalara da katıldım. Teknofest ve TOBB ProjeTör yarışmalarında yer aldım. Her ne kadar kabul almasam da hazırlık sürecinde yaptığım araştırmalar ve geliştirdiğim projeler bana çok büyük deneyim kazandırdı ve özellikle staj dönemimde yaptığım çalışmalara katkı sağladı.</p>
+    <p class="hk-p">Staj dönemimde oldukça farklı deneyimler yaşadım. Hatta ilk iş günümde şirket siber saldırıya uğramıştı. Bu süreçte bir kriz anının nasıl yönetildiğini ve ekiplerin nasıl çalıştığını gözlemleme fırsatı buldum. Kısaca bahsetmek gerekirse, 81 ildeki bilgisayar sistemlerinin yeniden kurulması sürecinde görev aldım. Yedekleme, formatlama ve gerekli uygulamaların kurulumu gibi işlemlerde aktif olarak çalıştım.</p>
+    <p class="hk-p">Bunun dışında staj sürecimde çeşitli uygulama ve sistemlerin analizlerini yaparak raporlar hazırladım. Bir uygulama ya da web sitesinde nelere dikkat edilmesi gerektiğini, kullanıcı deneyimi açısından hangi detayların önemli olduğunu öğrendim. Daha önce adını bile duymadığım birçok yazılım ve sistemle tanıştım.</p>
+    <p class="hk-p">Ama bu süreçte kazandığım en önemli şey, yaptığım işe olan güvenimin artmasıydı. Kısacası benim hikâyem şimdilik bu kadar. Devamı ise üniversiteyle birlikte yazılacak 🙂</p>
+  </section>
+
+  <!-- EĞİTİM -->
+  <section class="blok gizli">
+    <p class="b-baslik">— Eğitim</p>
+    <div class="egitim-kart">
+      <div class="egitim-ikon">🏫</div>
+      <div>
+        <h3>Nişantaşı Rüştü Uzel Mesleki ve Teknik Anadolu Lisesi</h3>
+        <p>Bilişim Teknolojileri Alanı</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- YARIŞMALAR -->
+  <section class="blok gizli" id="yarisma">
+    <p class="b-baslik">— Katıldığım Yarışmalar</p>
+    <div class="yaris-grid">
+      <div class="yaris-kart">
+        <div class="yaris-ust">
+          <h3>TEKNOFEST 🚀</h3>
+          <span class="rozet">Tarım Tech</span>
+        </div>
+        <p>Akıllı sensörler ve veri analizi kullanarak tarımsal verimliliği artırmayı amaçlayan bir proje geliştirip TEKNOFEST'e başvurdum.</p>
+      </div>
+      <div class="yaris-kart">
+        <div class="yaris-ust">
+          <h3>TOBB ProjeTör 💡</h3>
+          <span class="rozet">Proje Yarışması</span>
+        </div>
+        <p>Aynı proje ile TOBB ProjeTör'e katıldım; proje geliştirme, araştırma ve takım çalışması konularında önemli deneyimler kazandım.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEKNOLOJİLER -->
+  <section class="blok gizli">
+    <p class="b-baslik">— Bildiğim Teknolojiler</p>
+    <div class="tech-grid">
+      <div class="tech">HTML / CSS</div>
+      <div class="tech">Python</div>
+      <div class="tech">Arduino</div>
+      <div class="tech">Visual Studio Code</div>
+      <div class="tech">Visual Studio</div>
+      <div class="tech">Java</div>
+      <div class="tech">Adobe Photoshop</div>
+      <div class="tech">Javascript</div>
+      <div class="tech">Teknik İşlemler</div>
+      <div class="tech">SQL</div>
+    </div>
+  </section>
+
+  <!-- İLGİ + KİŞİSEL -->
+  <section class="blok gizli">
+    <div class="iki">
+      <div>
+        <p class="b-baslik">— İlgi Alanlarım</p>
+        <ul class="ilgi-liste">
+          <li><span class="dot"></span>Yazılım geliştirme</li>
+          <li><span class="dot"></span>Yapay zeka teknolojileri</li>
+          <li><span class="dot"></span>Web tasarım</li>
+          <li><span class="dot"></span>Problem çözme oyunları</li>
+          <li><span class="dot"></span>Yeni teknolojileri araştırmak</li>
+        </ul>
+      </div>
+      <div>
+        <p class="b-baslik">— Kişisel Özelliklerim</p>
+        <ul class="kisisel-liste">
+          <li>Disiplinli</li>
+          <li>Sorumluluk Sahibi</li>
+          <li>Öğrenmeye Açık</li>
+          <li>Problem Çözme Odaklı</li>
+          <li>Dürüst</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section class="blok gizli" id="iletisim">
+    <p class="b-baslik">— İletişim</p>
+    <div class="iletisim-grid">
+      <div>
+        <p style="color:var(--yazi);font-size:.9rem;margin-bottom:18px;">Bana aşağıdaki kanallardan ulaşabilirsin.</p>
+        <div class="sosyal-liste">
+          <a class="sosyal-link" href="https://github.com/bgm361" target="_blank">
+            <div class="sosyal-ikon s-gh">🐙</div>
+            <div><div class="s-adi">GitHub</div><div class="s-deger">bgm361</div></div>
+          </a>
+          <a class="sosyal-link" target="_blank">
+            <div class="sosyal-ikon s-ig">📷</div>
+            <div><div class="s-adi">Instagram</div><div class="s-deger">@begmkll</div></div>
+          </a>
+          <a class="sosyal-link">
+            <div class="sosyal-ikon s-mail">✉️</div>
+            <div><div class="s-adi">E-posta</div><div class="s-deger">begumm11d@gmail.com</div></div>
+          </a>
+          <a class="sosyal-link" target="_blank">
+            <div class="sosyal-ikon s-li">💼</div>
+            <div><div class="s-adi">LinkedIn</div><div class="s-deger">Begüm Killioğlu</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2025 <span>beniTanı</span> — Sevgiyle yapıldı ✦</footer>
+
+<script>
+  const io = new IntersectionObserver(
+    es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('gorunen'); io.unobserve(e.target); } }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.gizli').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
